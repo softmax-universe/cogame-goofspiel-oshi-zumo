@@ -131,7 +131,7 @@ suite "23 player roster, LLM env, and release certification seating":
   test "native model player is first, LLM env is explicit, and certification seats every declared ID":
     let gameEnv = manifest["game"]["runnable"]["env"]
     check gameEnv["COWORLD_LLM_ENABLED"].getStr() == "true"
-    check gameEnv["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-4.5"
+    check gameEnv["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-5.5"
 
     let players = manifest["player"]
     check players.len == 2
@@ -139,7 +139,7 @@ suite "23 player roster, LLM env, and release certification seating":
     check players[0]["run"].to(seq[string]) == @["/bin/goofspiel-oshi-zumo-player"]
     check players[0]{"env"}{"PLAYER_SCRIPTED"}.isNil
     check players[0]["env"]["COWORLD_LLM_ENABLED"].getStr() == "true"
-    check players[0]["env"]["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-4.5"
+    check players[0]["env"]["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-5.5"
 
     check players[1]["id"].getStr() == "goofspiel-oshi-zumo-scripted"
     check players[1]["run"].to(seq[string]) == @["/bin/goofspiel-oshi-zumo-player"]
